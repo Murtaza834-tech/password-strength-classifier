@@ -1,0 +1,102 @@
+{
+  "cleaning": {
+    "rows_loaded": 669879,
+    "nan_or_empty_password": 1,
+    "invalid_label": 0,
+    "garbage_non_ascii_or_spaces": 1209,
+    "garbage_email_or_ip": 1051,
+    "duplicate_rows": 0,
+    "conflicting_labels": 0,
+    "length_over_64": 5,
+    "rows_after_cleaning": 667613,
+    "class_counts": {
+      "Weak": 89454,
+      "Medium": 496031,
+      "Strong": 82128
+    }
+  },
+  "n_train": 534090,
+  "n_test": 133523,
+  "model_comparison": {
+    "Logistic Regression": {
+      "test_accuracy": 0.99999,
+      "test_macro_f1": 0.99999,
+      "stress_accuracy": 0.56667
+    },
+    "Random Forest": {
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "stress_accuracy": 0.883
+    },
+    "Gradient Boosting": {
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "stress_accuracy": 1.0
+    },
+    "Decision Tree": {
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "stress_accuracy": 1.0
+    }
+  },
+  "chosen_model": "Gradient Boosting",
+  "test_accuracy": 1.0,
+  "classification_report": {
+    "Weak": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 17891.0
+    },
+    "Medium": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 99206.0
+    },
+    "Strong": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16426.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 133523.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 133523.0
+    }
+  },
+  "feature_importance": {
+    "length": 0.66898,
+    "n_upper": 0.0,
+    "n_lower": 0.0,
+    "n_digit": 0.0,
+    "n_special": 0.0,
+    "has_upper": 0.0,
+    "has_lower": 0.0,
+    "has_digit": 0.0,
+    "has_special": 0.0
+  },
+  "length_range_per_class": {
+    "Weak": [
+      1,
+      7
+    ],
+    "Medium": [
+      8,
+      13
+    ],
+    "Strong": [
+      14,
+      64
+    ]
+  }
+}

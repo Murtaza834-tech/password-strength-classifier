@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# train.py dobara bana deta hai (~60 MB)
+data/features_clean.csv

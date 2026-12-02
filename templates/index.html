@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Strength Classifier</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Password Strength Classifier</h1>
+    <p>A machine-learning model predicts <b>Weak / Medium / Strong</b> from the password's length, uppercase, lowercase, numeric and special characters.</p>
+  </header>
+
+  <section class="panel">
+    <label for="pw">Password</label>
+    <div class="field">
+      <input id="pw" type="password" placeholder="Type or paste a password" autocomplete="off" maxlength="128">
+      <button id="eye" type="button">Show</button>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div class="gauge-wrap">
+      <svg viewBox="0 0 200 115" class="gauge" role="img" aria-label="Strength gauge">
+        <path d="M20 100 A80 80 0 0 1 180 100" class="arc bg"/>
+        <path id="arc" d="M20 100 A80 80 0 0 1 180 100" class="arc fg" pathLength="100" stroke-dasharray="0 100"/>
+        <line id="needle" x1="100" y1="100" x2="100" y2="38" class="needle" transform="rotate(-90 100 100)"/>
+        <circle cx="100" cy="100" r="6" class="hub"/>
+      </svg>
+      <div id="verdict" class="verdict idle">Waiting…</div>
+      <div class="meta"><span>Length: <b id="len">0</b></span><span>Confidence: <b id="conf">–</b></span></div>
+    </div>
+
+    <div class="scale">
+      <div class="seg weak" id="s0"><b>Weak</b><span>1 – 7 chars</span></div>
+      <div class="seg medium" id="s1"><b>Medium</b><span>8 – 13 chars</span></div>
+      <div class="seg strong" id="s2"><b>Strong</b><span>14+ chars</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Extracted features</h2>
+    <div class="tiles">
+      <div class="tile"><span>Uppercase</span><b id="f-upper">–</b></div>
+      <div class="tile"><span>Lowercase</span><b id="f-lower">–</b></div>
+      <div class="tile"><span>Numeric</span><b id="f-digit">–</b></div>
+      <div class="tile"><span>Special</span><b id="f-special">–</b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Try an example</h2>
+    <div class="chips">
+      <button data-v="abc123">abc123</button>
+      <button data-v="sunshine99">sunshine99</button>
+      <button data-v="correcthorsebattery">correcthorsebattery</button>
+      <button data-v="Xk9#mP2$vL7@qR4!">Xk9#mP2$vL7@qR4!</button>
+    </div>
+  </section>
+  <footer>Note: in this dataset the labels follow password length (≤7 weak, 8–13 medium, ≥14 strong). Passwords are processed on your own machine and are not stored.</footer>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
